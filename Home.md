@@ -11,32 +11,67 @@ Want to jump ahead? Check out our [API](https://github.com/Beanstream-DRWP/beans
 Head over to the [Beanstream](http://developer.beanstream.com/) site and click the Quick Start button to [create your account](http://developer.beanstream.com/create-test-account/). Take note of the Merchant ID it gives you.
 
 ## Step 2: Download the SDK
-Check out the source [here](https://github.com/Beanstream-DRWP/beanstream-dotnet) and build the dll. Or download the official release version from the Beanstream site.
+The suggested method is to use Composer to download the SDK.
+In your PHP project directory create a composer.json file and put this code in it:
+```json
+{
+  "require": {
+    "beanstream/beanstream": "dev-master"
+  }
+}
+```
 
-Add the dll to your project.
+Install the dependencies from the command line with:
+composer install
+
 
 ## Step 3: Run this example code
 Create a test class in your project and add the following code:
 
 ```php
 <?php
-$bm = new \Beanstream\Messanger(YOUR_MERCHANT_ID, YOUR_API_PASSCODE);
+require 'vendor/autoload.php';
 
-try {
-    $ts = $bm->payment(array(
-        'order_number' => '100001234',
-        'amount' => 100.00,
+$merchant_id = 'YOUR_MERCHANT_ID'; //your merchant ID (must be a 9 digit string)
+$payments_api_key = 'YOU_PAYMENTS_API_PASSCODE'; //payments-specific API passcode
+$api_version = 'v1'; //default
+$platform = 'www'; //default
+
+//Create Beanstream Gateway
+$beanstream = new \Beanstream\Gateway($merchant_id, $payments_api_key, $platform, $api_version);
+
+//Example Card Payment Data
+$payment_data = array(
+        'order_number' => 'orderNumber0011ty',
+        'amount' => 1.00,
         'payment_method' => 'card',
         'card' => array(
-            'name' => 'John Doe',
-            'number' => '5100000010001004',
-            'expiry_month' => '02',
-            'expiry_year' => '17',
+            'name' => 'Mr. Card Testerson',
+            'number' => '4030000010001234',
+            'expiry_month' => '07',
+            'expiry_year' => '22',
             'cvd' => '123'
         )
-    ));
-} catch (\Beanstream\Exception $e) {
+);
+$complete = TRUE; //set to FALSE for PA
 
+//Try to submit a Card Payment
+try {
+
+    $result = $beanstream->payments()->makeCardPayment($payment_data, $complete);
+    print_r( $result );
+    /*
+     * Handle successful transaction, payment method returns
+     * transaction details as result, so $result contains that data
+     * in the form of associative array.
+     */
+} catch (\Beanstream\Exception $e) {
+    /*
+     * Handle transaction error, $e->code can be checked for a
+     * specific error, e.g. 211 corresponds to transaction being
+     * DECLINED, 314 - to missing or invalid payment information
+     * etc.
+     */
 }
 ```
 
