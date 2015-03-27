@@ -11,7 +11,7 @@ Want to jump ahead? Check out our [API](https://github.com/Beanstream-DRWP/beans
 Head over to the [Beanstream](http://developer.beanstream.com/) site and click the Quick Start button to [create your account](http://developer.beanstream.com/create-test-account/). Take note of the Merchant ID it gives you.
 
 ## Step 2: Download the SDK
-The suggested method is to use Composer to download the SDK.
+The suggested method is to use [Composer](https://getcomposer.org/) to download the SDK.
 In your PHP project directory create a composer.json file and put this code in it:
 ```json
 {
@@ -84,4 +84,3 @@ Next, head to the [Merchant Member Area](https://www.beanstream.com/admin/sDefau
 Copy the API Key and replace the ApiKey variable's "YOUR_API_PASSCODE" with your actual API key.
 
 Run the code to make a payment!
-
