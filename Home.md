@@ -1,14 +1,11 @@
-## Welcome to the Beanstream PHP SDK wiki!
-(NOTE: This wiki is still under development)
+## Welcome to the Bambora PHP SDK wiki!
 
-Here you will find out all the information you need to get started accepting credit card and Interac payments on your website.
+Please note that this SDK still contains some references to the previous 'Beanstream' name. 
 
-The PHP Beanstream SDK makes payments simple and painless. You can get up and running in 3 steps:
-
-Want to jump ahead? Check out our [API](https://github.com/Beanstream-DRWP/beanstream-dotnet/wiki/APIs) documentation.
+Also check out our main developer documentation located at [dev.na.bambora.com](https://de.na.bambora.com/)
 
 ## Step 1: Create a Test Account
-Head over to the [Beanstream](http://developer.beanstream.com/) site and click the Quick Start button to [create your account](http://developer.beanstream.com/create-test-account/). Take note of the Merchant ID it gives you.
+Head over to the [Quick Start Guide](https://dev.na.bambora.com/docs/guides/merchant_quickstart/) and create a developer sandbox account. Take note of the Merchant ID it gives you.
 
 ## Step 2: Download the SDK
 The suggested method is to use [Composer](https://getcomposer.org/) to download the SDK.
@@ -77,7 +74,7 @@ try {
 
 Switch the merchant ID value from YOUR_MERCHANT_ID to your actual merchant ID.
 
-Next, head to the [Merchant Member Area](https://www.beanstream.com/admin/sDefault.asp) and navigate to
+Next, head to the [Merchant Member Area](https://web.na.bambora.com/admin/sDefault.asp and navigate to
  
 **Administration** -> **Account** -> **Order Settings**
 
